@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Number Guessing Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Confetti layer (only shown on win) -->
+  <div id="confetti-layer" aria-hidden="true"></div>
+
+  <main class="container">
+
+    <header>
+      <h1>Number Guessing Game</h1>
+      <p class="subtitle">Guess the secret number — hints guide the way</p>
+    </header>
+
+    <!-- Difficulty selector -->
+    <section class="card">
+      <h2>Difficulty</h2>
+      <div class="difficulty">
+        <button class="diff-btn active" data-max="50"  data-attempts="8">Easy<span>1–50</span></button>
+        <button class="diff-btn"        data-max="100" data-attempts="10">Medium<span>1–100</span></button>
+        <button class="diff-btn"        data-max="500" data-attempts="12">Hard<span>1–500</span></button>
+      </div>
+    </section>
+
+    <!-- High score -->
+    <div class="highscore">
+      🏆 Best: <span id="high-score">—</span>
+      <span class="hs-meta">(<span id="hs-mode">medium</span>)</span>
+    </div>
+
+    <!-- Input area -->
+    <section class="card">
+      <div class="input-row">
+        <input type="number" id="guess-input" placeholder="Enter your guess…" min="1" autocomplete="off">
+        <button id="submit-btn">Guess</button>
+      </div>
+
+      <!-- Live feedback banner -->
+      <div id="message" class="message">Pick a difficulty and start guessing!</div>
+
+      <!-- Attempts progress bar -->
+      <div class="progress-wrap">
+        <div class="progress-label">
+          Attempts: <span id="attempts">0</span> / <span id="max-attempts">10</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">Remaining</div>
+          <div id="remaining" class="stat-value">10</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Attempts</div>
+          <div id="stat-attempts" class="stat-value">0</div>
+        </div>
+      </div>
+
+      <!-- Previous guesses list -->
+      <div class="guesses-section">
+        <h3>Previous Guesses</h3>
+        <div id="guesses-list" class="guesses-list">
+          <span class="empty">No guesses yet…</span>
+        </div>
+      </div>
+
+      <!-- Play Again (hidden until game ends) -->
+      <button id="play-again" class="play-again hidden">Play Again</button>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
